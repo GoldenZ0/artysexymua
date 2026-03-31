@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>¿Quieres ser mi Duo?</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Poppins:wght@400;600&display=swap');
+
+        body {
+            background-color: #0f172a;
+            color: #f8fafc;
+            font-family: 'Poppins', sans-serif;
+            overflow-x: hidden;
+        }
+
+        .pixel-font {
+            font-family: 'Press+Start+2P', cursive;
+        }
+
+        .heart {
+            position: absolute;
+            color: #ef4444;
+            animation: float 3s linear infinite;
+            pointer-events: none;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0) scale(1); opacity: 1; }
+            100% { transform: translateY(-100vh) scale(1.5); opacity: 0; }
+        }
+
+        .btn-hover:hover {
+            transform: scale(1.1);
+            transition: all 0.2s ease;
+        }
+
+        #noBtn {
+            transition: all 0.2s ease;
+        }
+
+        .glow {
+            box-shadow: 0 0 20px rgba(236, 72, 153, 0.5);
+        }
+    </style>
+</head>
+<body class="min-h-screen flex items-center justify-center p-4">
+    <div id="particles-container" class="fixed inset-0 pointer-events-none"></div>
+
+    <div class="max-w-md w-full bg-slate-800/50 backdrop-blur-md p-8 rounded-3xl border-2 border-pink-500/30 text-center glow relative z-10">
+        <div class="mb-6">
+            <!-- Icono de Corazón/Espada -->
+            <div class="inline-block p-4 bg-pink-500/20 rounded-full mb-4">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-16 w-16 text-pink-500" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                </svg>
+            </div>
+            <h1 class="pixel-font text-xl md:text-2xl text-pink-400 leading-relaxed">
+                ¿QUIERES SER MI DUO?
+            </h1>
+        </div>
+
+        <div class="space-y-4 mb-8">
+            <p class="text-lg text-slate-300">
+                Prometo gankearte siempre, darte todos los blues y protegerte en cada teamfight.
+            </p>
+            <p class="italic text-pink-300 font-semibold">
+                "Yo puedo ser tu JG bebé mua"
+            </p>
+        </div>
+
+        <div id="controls" class="flex flex-col sm:flex-row gap-4 justify-center items-center">
+            <button id="yesBtn" class="px-8 py-3 bg-pink-600 hover:bg-pink-500 text-white rounded-full font-bold text-lg btn-hover w-full sm:w-auto shadow-lg">
+                ¡SÍ, ACEPTO! 🎮
+            </button>
+            <button id="noBtn" class="px-8 py-3 bg-slate-700 hover:bg-slate-600 text-slate-300 rounded-full font-bold text-lg w-full sm:w-auto">
+                No...
+            </button>
+        </div>
+
+        <div id="successMessage" class="hidden mt-6 animate-bounce">
+            <p class="pixel-font text-green-400 text-sm">¡VICTORIA!</p>
+            <p class="text-slate-200 mt-2">Prepárate para subir a Challenger juntos ❤️</p>
+        </div>
+    </div>
+
+    <script>
+        const yesBtn = document.getElementById('yesBtn');
+        const noBtn = document.getElementById('noBtn');
+        const successMessage = document.getElementById('successMessage');
+        const controls = document.getElementById('controls');
+        const container = document.getElementById('particles-container');
+
+        // Función para crear corazones
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = Math.random() * 2 + 3 + 's';
+            heart.style.fontSize = Math.random() * 20 + 10 + 'px';
+            container.appendChild(heart);
+
+            setTimeout(() => {
+                heart.remove();
+            }, 5000);
+        }
+
+        // Mover el botón "No"
+        noBtn.addEventListener('mouseover', () => {
+            const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+            const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+            
+            noBtn.style.position = 'fixed';
+            noBtn.style.left = x + 'px';
+            noBtn.style.top = y + 'px';
+        });
+
+        // Acción al decir que sí
+        yesBtn.addEventListener('click', () => {
+            controls.classList.add('hidden');
+            successMessage.classList.remove('hidden');
+            
+            // Lluvia intensa de corazones
+            setInterval(createHeart, 100);
+
+            // Efecto visual extra
+            document.querySelector('.glow').style.boxShadow = '0 0 50px rgba(34, 197, 94, 0.6)';
+            document.querySelector('.glow').style.borderColor = '#22c55e';
+        });
+
+        // Crear algunos corazones lentos de fondo al inicio
+        setInterval(createHeart, 500);
+    </script>
+</body>
+</html>
